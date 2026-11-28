@@ -68,10 +68,9 @@ public class Main {
                 case 1:
                     Burbuja.ordenar(datos);
                     break;
-                    case 2:
-                        // TODO: Sacudida.ordenar(datos);
-                        System.out.println("Sacudida pendiente.");
-                        break;
+                case 2:
+                    Sacudida.ordenar(datos);
+                    break;
                     case 3:
                         // TODO: InsercionDirecta.ordenar(datos);
                         System.out.println("Inserción directa pendiente.");

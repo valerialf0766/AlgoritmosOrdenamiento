@@ -1,71 +1,62 @@
 package ordenamiento;
 
-import java.io.*; //para manejar archivos 
-import java.util.Scanner; // para leer datos del teclado 
+import java.util.Scanner; // Para leer datos del teclado
 
-//une dos archivos ordenados en un tercer archivo ordenado 
+// Intercalación: une dos arreglos ordenados en un tercero ordenado
 public class Intercalacion {
-    public static void main(String[] args) throws IOException {
+
+    // Función principal: captura los dos arreglos, los une y muestra el resultado
+    @SuppressWarnings("resource")
+    public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        capturar(sc, "a.dat"); //primer archivo
-        capturar(sc, "b.dat");// Segundo archivo
-        intercalar("a.dat", "b.dat", "c.dat");  //c.dat es el resultado 
-        mostrar("c.dat");
+        System.out.println("Primer arreglo");
+        int[] a = capturar(sc);
+        System.out.println("Segundo arreglo");
+        int[] b = capturar(sc);
+        int[] c = intercalar(a, b);
+        System.out.print("Orden ascendente:");
+        // Recorre el resultado para mostrarlo
+        for (int i = 0; i < c.length; i++) System.out.print(" " + c[i]);
+        System.out.println();
     }
 
-    // Guarda datos en un archivo; deben capturarse en orden ascendente
-    static void capturar(Scanner sc, String nombre) throws IOException {
-        System.out.print("Cantidad de datos de " + nombre + ": ");
-        int n = sc.nextInt();
-        int anterior = Integer.MIN_VALUE; // ultimo dato aceptado 
-        //El archivo se cierra solo al terminar el try
-        try (DataOutputStream out = new DataOutputStream(new FileOutputStream(nombre))) {
-            for (int i = 0; i < n; i++) {
-                System.out.print("Dato " + (i + 1) + " (ascendente): ");
-                int dato = sc.nextInt();
-                // Volver a pedir si rompe el orden 
-                while (dato < anterior) {
-                    System.out.print("Debe ser >= " + anterior + ": ");
-                    dato = sc.nextInt();
-                }
-                out.writeInt(dato); //Escribir en el archivo 
-                anterior = dato;
+    // Pide de 8 a 10 datos en orden ascendente y los regresa en un arreglo
+    static int[] capturar(Scanner sc) {
+        int n; // Cantidad de datos
+        // Repite hasta que la cantidad sea válida
+        do {
+            System.out.print("Cantidad de datos (8 a 10): ");
+            n = sc.nextInt();
+        } while (n < 8 || n > 10);
+        int[] datos = new int[n];
+        // Captura cada dato
+        for (int i = 0; i < n; i++) {
+            System.out.print("Dato " + (i + 1) + ": ");
+            datos[i] = sc.nextInt();
+            // Vuelve a pedir si es menor que el anterior
+            while (i > 0 && datos[i] < datos[i - 1]) {
+                System.out.print("Debe ser >= " + datos[i - 1] + ": ");
+                datos[i] = sc.nextInt();
             }
         }
+        return datos;
     }
 
-    //intercala los archivos f1 y f2 dentro de f3
-    static void intercalar(String f1, String f2, String f3) throws IOException {
-        try (DataInputStream a = new DataInputStream(new FileInputStream(f1));
-             DataInputStream b = new DataInputStream(new FileInputStream(f2));
-             DataOutputStream c = new DataOutputStream(new FileOutputStream(f3))) {
-            // Cada entero ocupa 4 bytes: asi se centan los datos 
-            int na = a.available() / 4, nb = b.available() / 4;
-            int x = 0, y = 0;          //Dato actual de cada archivo
-            boolean hayX = na > 0, hayY = nb > 0;  //Indican si quedan datos 
-            if (hayX) x = a.readInt();
-            if (hayY) y = b.readInt();
-            while (hayX || hayY) {
-            	// Sale x si Bya termino o si x es menor o igual 
-                if (hayX && (!hayY || x <= y)) {   // Siguiente de A
-                    c.writeInt(x);
-                    hayX = --na > 0;
-                    if (hayX) x = a.readInt();
-                } else {                           // Siguiente de B
-                    c.writeInt(y);
-                    hayY = --nb > 0;
-                    if (hayY) y = b.readInt();
-                }
-            }
+    // Une los arreglos a y b conservando el orden ascendente
+    static int[] intercalar(int[] a, int[] b) {
+        int[] c = new int[a.length + b.length]; // Arreglo resultado
+        int i = 0; // Posición en a
+        int j = 0; // Posición en b
+        int k = 0; // Posición en c
+        // Compara mientras haya datos en ambos y copia el menor
+        while (i < a.length && j < b.length) {
+            if (a[i] <= b[j]) c[k++] = a[i++];
+            else c[k++] = b[j++];
         }
-    }
-
-    // Lee el archivo y muestra su contenido 
-    static void mostrar(String nombre) throws IOException {
-        try (DataInputStream in = new DataInputStream(new FileInputStream(nombre))) {
-            System.out.print("Resultado:");
-            for (int n = in.available() / 4; n > 0; n--) System.out.print(" " + in.readInt());
-            System.out.println();
-        }
+        // Copia lo que sobre de a
+        while (i < a.length) c[k++] = a[i++];
+        // Copia lo que sobre de b
+        while (j < b.length) c[k++] = b[j++];
+        return c;
     }
 }

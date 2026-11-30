@@ -1,5 +1,6 @@
 package ordenamiento;
 
+import java.io.IOException;
 import java.util.Scanner;
 
 /**
@@ -50,7 +51,7 @@ public class Main {
         System.out.println("0. Salir");
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
         Scanner sc = new Scanner(System.in);
         int opcion;
 
@@ -80,14 +81,14 @@ public class Main {
                         System.out.println("Shell pendiente.");
                         break;
                     case 5:
-                        // TODO: Monticulo.ordenar(datos);
-                        System.out.println("Montículo pendiente.");
+                         Monticulo.ordenar(datos);
                         break;
+                    
                 }
                 mostrar("Después (ascendente)", datos);
             } else if (opcion == 6) {
-                // TODO: Intercalacion.ejecutar();
-                System.out.println("Intercalación de archivos pendiente.");
+               Intercalacion.main(null);
+        
             }
         } while (opcion != 0);
 

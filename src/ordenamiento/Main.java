@@ -74,7 +74,7 @@ public class Main {
                     break;
                     case 3:
                         // TODO: InsercionDirecta.ordenar(datos);
-                        System.out.println("Inserción directa pendiente.");
+                    	InsercionDirecta.ordena(datos);
                         break;
                     case 4:
                         // TODO: Shell.ordenar(datos);

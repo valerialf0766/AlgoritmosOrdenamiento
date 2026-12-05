@@ -11,7 +11,7 @@ public class InsercionDirecta {
      *
      * @param datos arreglo de enteros a ordenar (se modifica directamente)
      */
-    public static void ordena(int[] datos) {
+    public static void ordenar(int[] datos) {
         // El elemento de la posición 0 ya cuenta como "ordenado",
         // por eso se empieza en i = 1.
         for (int i = 1; i < datos.length; i++) {

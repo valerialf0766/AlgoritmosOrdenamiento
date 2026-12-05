@@ -9,45 +9,44 @@ import java.util.Scanner; // Para leer datos del teclado
 public class Intercalacion {
 
     /**
-     * Función principal: captura los dos arreglos, los une y muestra el resultado.
+     * Sirve para probar la intercalación por separado, sin pasar por el menú.
      */
     @SuppressWarnings("resource")
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        System.out.println("Primer arreglo");
-        int[] a = capturar(sc);  // a: primer arreglo ordenado
-        System.out.println("Segundo arreglo");
-        int[] b = capturar(sc);  // b: segundo arreglo ordenado
-        int[] c = intercalar(a, b); // c: resultado de unir a y b
-        System.out.print("Orden ascendente:");
-        // Recorre el resultado para mostrarlo
-        for (int i = 0; i < c.length; i++) System.out.print(" " + c[i]);
-        System.out.println();
+        ejecutar(new Scanner(System.in));
     }
 
     /**
-     * Pide de 8 a 10 datos en orden ascendente y los regresa en un arreglo.
+     * Captura los dos arreglos, los une y muestra el resultado.
+     * Se llama desde el menú principal usando el mismo Scanner.
+     *
+     * @param sc lector del teclado
+     */
+    public static void ejecutar(Scanner sc) {
+        System.out.println("Primer arreglo");
+        int[] a = capturar(sc);     // a: primer arreglo ordenado
+        System.out.println("Segundo arreglo");
+        int[] b = capturar(sc);     // b: segundo arreglo ordenado
+        int[] c = intercalar(a, b); // c: resultado de unir a y b
+        Main.mostrar("Primer arreglo", a);
+        Main.mostrar("Segundo arreglo", b);
+        Main.mostrar("Intercalados (ascendente)", c);
+    }
+
+    /**
+     * Pide de 8 a 10 datos entre 0 y 100, capturados en orden ascendente,
+     * y los regresa en un arreglo.
      *
      * @param sc lector del teclado
      * @return arreglo capturado, ya en orden ascendente
      */
     static int[] capturar(Scanner sc) {
-        int n; // cantidad de datos
-        // Repite hasta que la cantidad sea válida (de 8 a 10)
-        do {
-            System.out.print("Cantidad de datos (8 a 10): ");
-            n = sc.nextInt();
-        } while (n < 8 || n > 10);
+        int n = Main.leerEnRango(sc, "Cantidad de datos", 8, 10); // n: cantidad de datos
         int[] datos = new int[n];
-        // Captura cada dato
+        // Captura cada dato; no puede ser menor que el anterior para que quede ordenado
         for (int i = 0; i < n; i++) {
-            System.out.print("Dato " + (i + 1) + ": ");
-            datos[i] = sc.nextInt();
-            // Vuelve a pedir el dato si es menor que el anterior, para que quede ordenado
-            while (i > 0 && datos[i] < datos[i - 1]) {
-                System.out.print("Debe ser >= " + datos[i - 1] + ": ");
-                datos[i] = sc.nextInt();
-            }
+            int minimo = (i == 0) ? 0 : datos[i - 1]; // minimo: el dato anterior (o 0 en el primero)
+            datos[i] = Main.leerEnRango(sc, "Dato " + (i + 1) + " (en orden ascendente)", minimo, 100);
         }
         return datos;
     }
@@ -66,13 +65,20 @@ public class Intercalacion {
         int k = 0; // k: posición actual en c
         // Compara mientras haya datos en ambos arreglos y copia el menor
         while (i < a.length && j < b.length) {
-            if (a[i] <= b[j]) c[k++] = a[i++];
-            else c[k++] = b[j++];
+            if (a[i] <= b[j]) {
+                c[k++] = a[i++];
+            } else {
+                c[k++] = b[j++];
+            }
         }
         // Copia lo que sobre de a
-        while (i < a.length) c[k++] = a[i++];
+        while (i < a.length) {
+            c[k++] = a[i++];
+        }
         // Copia lo que sobre de b
-        while (j < b.length) c[k++] = b[j++];
+        while (j < b.length) {
+            c[k++] = b[j++];
+        }
         return c;
     }
 }

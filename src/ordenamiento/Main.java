@@ -9,7 +9,8 @@ import java.util.Scanner;
 public class Main {
 
     /**
-     * Pide un número y repite la pregunta hasta que esté dentro del rango permitido.
+     * Pide un número entero y repite la pregunta hasta que esté dentro del rango permitido.
+     * También evita que el programa se caiga si el usuario escribe letras.
      *
      * @param sc      lector del teclado
      * @param mensaje texto que se le muestra al usuario
@@ -18,15 +19,25 @@ public class Main {
      * @return el número válido capturado
      */
     public static int leerEnRango(Scanner sc, String mensaje, int min, int max) {
-        int numero; // número que escribe el usuario
-        // El do-while pregunta al menos una vez y repite mientras esté fuera de rango
+        int numero = 0;         // número que escribe el usuario
+        boolean valido = false; // bandera: true cuando el dato ya es correcto
+
+        // El do-while pregunta al menos una vez y repite mientras el dato no sea válido
         do {
             System.out.print(mensaje + " (" + min + "-" + max + "): ");
-            numero = sc.nextInt();
-            if (numero < min || numero > max) {
-                System.out.println("Dato fuera de rango, intente de nuevo.");
+            if (sc.hasNextInt()) { // ¿lo que escribió es un entero?
+                numero = sc.nextInt();
+                if (numero >= min && numero <= max) {
+                    valido = true;
+                } else {
+                    System.out.println("Dato fuera de rango, intente de nuevo.");
+                }
+            } else {
+                System.out.println("Eso no es un número entero, intente de nuevo.");
+                sc.next(); // descarta lo escrito para no quedarse ciclado
             }
-        } while (numero < min || numero > max);
+        } while (!valido);
+
         return numero;
     }
 
@@ -100,7 +111,7 @@ public class Main {
                         Sacudida.ordenar(datos);
                         break;
                     case 3:
-                        InsercionDirecta.ordena(datos);
+                        InsercionDirecta.ordenar(datos);
                         break;
                     case 4:
                         Shell.ordenar(datos);
@@ -111,8 +122,8 @@ public class Main {
                 }
                 mostrar("Después (ascendente)", datos);
             } else if (opcion == 6) {
-                // La intercalación captura sus propios arreglos
-                Intercalacion.main(null);
+                // La intercalación captura sus propios arreglos (usa el mismo Scanner)
+                Intercalacion.ejecutar(sc);
             }
         } while (opcion != 0);
 
